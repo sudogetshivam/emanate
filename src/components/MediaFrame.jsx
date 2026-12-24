@@ -14,7 +14,8 @@ export default function MediaFrame({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-powder-blue ${aspectClass} ${className}`}
+      style={{ backgroundColor: 'var(--placeholder-bg)' }}
+      className={`theme-transition relative w-full overflow-hidden ${aspectClass} ${className}`}
     >
       {!failed && src ? (
         <img
@@ -27,13 +28,21 @@ export default function MediaFrame({
         />
       ) : (
         <div
-          className="flex h-full w-full flex-col items-center justify-center bg-powder-blue px-4 text-center text-white/85"
+          style={{
+            backgroundColor: 'var(--placeholder-bg)',
+            color: 'var(--placeholder-text)',
+          }}
+          className="theme-transition flex h-full w-full flex-col items-center justify-center px-4 text-center"
           role="img"
           aria-label={alt}
         >
-          <span className="h-px w-8 bg-white/45" aria-hidden="true" />
+          <span
+            className="h-px w-8"
+            style={{ backgroundColor: 'var(--placeholder-line)' }}
+            aria-hidden="true"
+          />
           {placeholderLabel ? (
-            <span className="mt-3 text-[0.6875rem] tracking-[0.16em] uppercase text-white/80">
+            <span className="mt-3 text-[0.6875rem] tracking-[0.16em] uppercase">
               {placeholderLabel}
             </span>
           ) : null}
@@ -41,7 +50,7 @@ export default function MediaFrame({
       )}
 
       {badge ? (
-        <span className="pointer-events-none absolute top-3 left-3 border border-white/50 bg-ink/45 px-2.5 py-1 text-[0.6875rem] tracking-[0.14em] uppercase text-white backdrop-blur-[2px]">
+        <span className="pointer-events-none absolute top-3 left-3 border border-white/50 bg-[#162032]/55 px-2.5 py-1 text-[0.6875rem] tracking-[0.14em] uppercase text-white backdrop-blur-[2px]">
           {badge}
         </span>
       ) : null}

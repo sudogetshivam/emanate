@@ -4,6 +4,7 @@ export default function Reveal({
   children,
   delay = 0,
   className = '',
+  style = undefined,
   as: Tag = 'div',
 }) {
   const ref = useRef(null);
@@ -47,6 +48,7 @@ export default function Reveal({
     <Tag
       ref={ref}
       style={{
+        ...style,
         transitionDelay: delay ? `${delay}ms` : undefined,
       }}
       className={`transition-[opacity,transform] duration-[700ms] ease-emanate ${

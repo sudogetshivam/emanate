@@ -68,14 +68,20 @@ export default function ProductGalleryModal({ product, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 sm:p-6"
+      style={{ backgroundColor: 'var(--modal-backdrop)' }}
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gallery-product-title"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92svh] w-full max-w-[960px] flex-col overflow-y-auto border border-ink/20 bg-cream md:grid md:grid-cols-12"
+        style={{
+          backgroundColor: 'var(--bg-card)',
+          borderColor: 'var(--border-subtle)',
+          color: 'var(--text-primary)',
+        }}
+        className="theme-transition relative flex max-h-[92svh] w-full max-w-[960px] flex-col overflow-y-auto border md:grid md:grid-cols-12"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Close button */}
@@ -83,7 +89,12 @@ export default function ProductGalleryModal({ product, onClose }) {
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          className="absolute top-3 right-3 z-20 inline-flex h-[44px] w-[44px] items-center justify-center border border-ink/20 bg-cream/95 text-ink"
+          style={{
+            backgroundColor: 'var(--modal-close-bg)',
+            borderColor: 'var(--border-subtle)',
+            color: 'var(--text-primary)',
+          }}
+          className="absolute top-3 right-3 z-20 inline-flex h-[44px] w-[44px] items-center justify-center border"
           aria-label="Close gallery"
         >
           <svg
@@ -130,11 +141,17 @@ export default function ProductGalleryModal({ product, onClose }) {
           </div>
 
           {total > 1 ? (
-            <div className="flex items-center justify-between border-t border-ink/15 bg-cream px-3 py-2">
+            <div
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                borderColor: 'var(--border-subtle)',
+              }}
+              className="theme-transition flex items-center justify-between border-t px-3 py-2"
+            >
               <button
                 type="button"
                 onClick={goPrev}
-                className="inline-flex h-[44px] min-w-[44px] items-center justify-center text-[0.75rem] tracking-[0.14em] uppercase text-ink"
+                className="inline-flex h-[44px] min-w-[44px] items-center justify-center text-[0.75rem] tracking-[0.14em] uppercase"
                 aria-label="Previous image"
               >
                 ← Prev
@@ -152,9 +169,12 @@ export default function ProductGalleryModal({ product, onClose }) {
                     className="inline-flex h-[44px] w-[28px] items-center justify-center"
                   >
                     <span
-                      className={`block h-[6px] w-[6px] rounded-full border border-ink ${
-                        index === activeIndex ? 'bg-ink' : 'bg-transparent'
-                      }`}
+                      style={{
+                        borderColor: 'var(--text-primary)',
+                        backgroundColor:
+                          index === activeIndex ? 'var(--text-primary)' : 'transparent',
+                      }}
+                      className="block h-[6px] w-[6px] rounded-full border"
                     />
                   </button>
                 ))}
@@ -163,7 +183,7 @@ export default function ProductGalleryModal({ product, onClose }) {
               <button
                 type="button"
                 onClick={goNext}
-                className="inline-flex h-[44px] min-w-[44px] items-center justify-center text-[0.75rem] tracking-[0.14em] uppercase text-ink"
+                className="inline-flex h-[44px] min-w-[44px] items-center justify-center text-[0.75rem] tracking-[0.14em] uppercase"
                 aria-label="Next image"
               >
                 Next →
@@ -175,45 +195,64 @@ export default function ProductGalleryModal({ product, onClose }) {
         {/* Product details */}
         <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5 md:pt-14">
           <div>
-            <p className="text-[0.75rem] tracking-[0.16em] uppercase text-ink/55">
+            <p
+              style={{ color: 'var(--text-secondary)' }}
+              className="text-[0.75rem] tracking-[0.16em] uppercase"
+            >
               Candle
             </p>
             <h2
               id="gallery-product-title"
-              className="mt-2 font-serif text-[2rem] leading-tight tracking-[0.02em] text-ink sm:text-[2.25rem]"
+              className="mt-2 font-serif text-[2rem] leading-tight tracking-[0.02em] sm:text-[2.25rem]"
             >
               {product.name}
             </h2>
 
             {(product.scent || product.light) && (
-              <dl className="mt-6 space-y-3 border-t border-ink/15 pt-5 text-[0.9375rem]">
+              <dl
+                style={{ borderColor: 'var(--border-subtle)' }}
+                className="mt-6 space-y-3 border-t pt-5 text-[0.9375rem]"
+              >
                 {product.scent ? (
                   <div className="flex items-baseline justify-between gap-4">
-                    <dt className="text-[0.75rem] tracking-[0.14em] uppercase text-ink/60">
+                    <dt
+                      style={{ color: 'var(--text-secondary)' }}
+                      className="text-[0.75rem] tracking-[0.14em] uppercase"
+                    >
                       Scent
                     </dt>
-                    <dd className="text-ink">{product.scent}</dd>
+                    <dd>{product.scent}</dd>
                   </div>
                 ) : null}
 
                 {product.light ? (
                   <div className="flex items-baseline justify-between gap-4">
-                    <dt className="text-[0.75rem] tracking-[0.14em] uppercase text-ink/60">
+                    <dt
+                      style={{ color: 'var(--text-secondary)' }}
+                      className="text-[0.75rem] tracking-[0.14em] uppercase"
+                    >
                       Light
                     </dt>
-                    <dd className="text-ink">{product.light}</dd>
+                    <dd>{product.light}</dd>
                   </div>
                 ) : null}
               </dl>
             )}
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-ink/15 pt-6">
+          <div
+            style={{ borderColor: 'var(--border-subtle)' }}
+            className="mt-8 flex flex-col gap-3 border-t pt-6"
+          >
             <a
               href={igUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] w-full items-center justify-center bg-ink px-6 text-[0.8125rem] tracking-[0.14em] uppercase text-cream transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
+              style={{
+                backgroundColor: 'var(--btn-primary-bg)',
+                color: 'var(--btn-primary-text)',
+              }}
+              className="inline-flex min-h-[48px] w-full items-center justify-center px-6 text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
             >
               Enquire on Instagram
             </a>
@@ -222,7 +261,11 @@ export default function ProductGalleryModal({ product, onClose }) {
               href={igUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] w-full items-center justify-center border border-ink/30 px-6 text-[0.8125rem] tracking-[0.14em] uppercase text-ink transition-[border-color,opacity,transform] duration-500 ease-emanate hover:border-ink/60 hover:opacity-85 active:scale-[0.99]"
+              style={{
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+              className="inline-flex min-h-[48px] w-full items-center justify-center border px-6 text-[0.8125rem] tracking-[0.14em] uppercase transition-[border-color,opacity,transform] duration-500 ease-emanate hover:opacity-85 active:scale-[0.99]"
             >
               View on Instagram
             </a>

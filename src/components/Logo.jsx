@@ -1,5 +1,10 @@
 export default function Logo({ variant = 'dark', size = 'md', className = '' }) {
-  const colorClass = variant === 'light' ? 'text-white' : 'text-ink';
+  const colorClass =
+    variant === 'current'
+      ? 'text-current'
+      : variant === 'light'
+        ? 'text-white'
+        : 'text-ink';
 
   const sizeMap = {
     sm: {

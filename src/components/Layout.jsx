@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import WinterSnow from './WinterSnow';
 
 const pageTitles = {
   '/': 'EMA-nate — Scent & Light',
@@ -20,12 +21,19 @@ export default function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-svh flex-col bg-cream text-ink">
+    <div
+      style={{
+        backgroundColor: 'var(--bg-main)',
+        color: 'var(--text-primary)',
+      }}
+      className="theme-transition flex min-h-svh flex-col"
+    >
       <Navbar isLightOnBlue={isHome} />
       <main key={pathname} className="page-crossfade flex-1">
         <Outlet />
       </main>
       <Footer />
+      <WinterSnow />
     </div>
   );
 }
