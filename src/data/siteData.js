@@ -1,0 +1,117 @@
+export const siteInfo = {
+  brandName: 'EMA-nate',
+  altName: 'Emanate',
+  tagline: 'Scent & Light',
+  arrivalText: 'Something soft is coming, 25.12',
+  location: 'Gangtok',
+  instagramHandle: '@emanate.byema',
+  instagramUrl: 'https://instagram.com/emanate.byema',
+  emailPlaceholder: 'hello@emanate.example',
+  aboutStatement:
+    'Emanate means to radiate scent or light. Our candles do both.',
+  founderStoryPlaceholder:
+    "Ema's story from Gangtok will be shared here soon.",
+  thankYouMessage: 'Thank you for choosing us.',
+};
+
+export const products = [
+  {
+    id: 'classic-edition',
+    name: 'Classic Edition',
+    category: 'candle',
+    scent: 'Blue Vanilla',
+    light: '',
+    isPreview: true,
+    images: [
+      {
+        src: '/assets/classic-edition-1.jpg',
+        alt: 'EMA-nate Classic Edition candle — front view (Design preview)',
+        label: 'Design preview',
+      },
+      {
+        src: '/assets/classic-edition-2.jpg',
+        alt: 'EMA-nate Classic Edition candle — detail view (Design preview)',
+        label: 'Design preview',
+      },
+    ],
+    instagramUrl: 'https://instagram.com/emanate.byema',
+  },
+  {
+    id: 'gift-edition',
+    name: 'Gift Edition',
+    category: 'candle',
+    scent: 'Blue Vanilla',
+    light: '',
+    isPreview: true,
+    images: [
+      {
+        src: '/assets/gift-edition-1.jpg',
+        alt: 'EMA-nate Gift Edition candle box — closed view (Design preview)',
+        label: 'Design preview',
+      },
+      {
+        src: '/assets/gift-edition-2.jpg',
+        alt: 'EMA-nate Gift Edition candle box — open view (Design preview)',
+        label: 'Design preview',
+      },
+    ],
+    instagramUrl: 'https://instagram.com/emanate.byema',
+  },
+];
+
+export const instagramPosts = [
+  {
+    id: 'ig-1',
+    image: '/assets/ig-sample-1.jpg',
+    alt: 'EMA-nate sample Instagram post 1 — soft light and scent study',
+    caption: 'Sample post — Something soft is coming, 25.12.',
+    link: 'https://instagram.com/emanate.byema',
+    productId: 'classic-edition',
+    isSample: true,
+  },
+  {
+    id: 'ig-2',
+    image: '/assets/ig-sample-2.jpg',
+    alt: 'EMA-nate sample Instagram post 2 — powder blue packaging preview',
+    caption: 'Sample post — Wrapped slowly in powder blue.',
+    link: 'https://instagram.com/emanate.byema',
+    productId: 'gift-edition',
+    isSample: true,
+  },
+  {
+    id: 'ig-3',
+    image: '/assets/ig-sample-3.jpg',
+    alt: 'EMA-nate sample Instagram post 3 — Blue Vanilla note study',
+    caption: 'Sample post — Blue Vanilla, quiet and unhurried.',
+    link: 'https://instagram.com/emanate.byema',
+    productId: 'classic-edition',
+    isSample: true,
+  },
+  {
+    id: 'ig-4',
+    image: '/assets/ig-sample-4.jpg',
+    alt: 'EMA-nate sample Instagram post 4 — evening glow in Gangtok',
+    caption: 'Sample post — Warm light from Gangtok.',
+    link: 'https://instagram.com/emanate.byema',
+    productId: 'classic-edition',
+    isSample: true,
+  },
+  {
+    id: 'ig-5',
+    image: '/assets/ig-sample-5.jpg',
+    alt: 'EMA-nate sample Instagram post 5 — gift box ribbon detail',
+    caption: 'Sample post — Made to be opened slowly.',
+    link: 'https://instagram.com/emanate.byema',
+    productId: 'gift-edition',
+    isSample: true,
+  },
+  {
+    id: 'ig-6',
+    image: '/assets/ig-sample-6.jpg',
+    alt: 'EMA-nate sample Instagram post 6 — calm corner moment',
+    caption: 'Sample post — Radiating scent and light.',
+    link: 'https://instagram.com/emanate.byema',
+    productId: 'gift-edition',
+    isSample: true,
+  },
+];
