@@ -6,7 +6,7 @@ export const siteInfo = {
   location: 'Gangtok',
   instagramHandle: '@emanate.byema',
   instagramUrl: 'https://instagram.com/emanate.byema',
-  emailPlaceholder: 'hello@emanate.example',
+  emailPlaceholder: 'emanate.gangtok@gmail.com',
   aboutStatement:
     'Emanate means to radiate scent or light. Our candles do both.',
   founderStoryPlaceholder:

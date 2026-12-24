@@ -197,12 +197,19 @@ export default function UnboxingSection({ products, onOpenProduct }) {
     <section
       ref={sectionRef}
       aria-label="EMA-nate arrival and gift unboxing"
-      className="relative flex min-h-[calc(100svh-76px)] w-full flex-col items-center justify-between overflow-x-clip bg-powder-blue px-5 py-10 text-center text-white sm:px-8 sm:py-12"
+      style={{
+        color: 'var(--text-hero)',
+        paddingBottom: 'calc(2.5rem + var(--hero-bottom-pad))',
+      }}
+      className="theme-transition relative z-30 flex min-h-[calc(100svh-76px)] w-full flex-col items-center justify-between overflow-x-clip px-5 pt-10 text-center sm:px-8 sm:pt-12"
     >
       {/* Top Arrival headline — gentle one-time fade */}
       <div className="arrival-fade relative z-10 flex flex-col items-center">
-        <Logo variant="light" size="lg" />
-        <p className="mt-4 font-serif text-[1.25rem] tracking-[0.04em] text-white/95 sm:mt-5 sm:text-[1.5rem]">
+        <Logo variant="current" size="lg" />
+        <p
+          style={{ color: 'var(--text-hero)' }}
+          className="mt-4 font-serif text-[1.25rem] tracking-[0.04em] opacity-95 sm:mt-5 sm:text-[1.5rem]"
+        >
           {siteInfo.arrivalText}
         </p>
       </div>
@@ -213,10 +220,10 @@ export default function UnboxingSection({ products, onOpenProduct }) {
         <div
           ref={glowRef}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[220px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[300px] sm:w-[380px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[230px] w-[270px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[320px] sm:w-[400px]"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(246, 217, 160, 0.85) 0%, rgba(246, 217, 160, 0.28) 48%, rgba(246, 217, 160, 0) 76%)',
+              'radial-gradient(ellipse at center, var(--glow-inner) 0%, var(--glow-mid) 48%, rgba(246, 217, 160, 0) 76%)',
             willChange: 'transform, opacity',
           }}
         />
@@ -224,15 +231,20 @@ export default function UnboxingSection({ products, onOpenProduct }) {
         {/* Rising Classic & Gift Edition Cards */}
         <div
           ref={cardsGroupRef}
-          className="relative z-20 mb-2 grid w-full max-w-[330px] grid-cols-2 gap-3 sm:max-w-[460px] sm:gap-5 md:max-w-[520px] md:gap-6"
+          className="relative z-30 mb-2 grid w-full max-w-[330px] grid-cols-2 gap-3 sm:max-w-[460px] sm:gap-5 md:max-w-[520px] md:gap-6"
         >
           {classic ? (
             <button
               ref={cardLeftRef}
               type="button"
               onClick={() => onOpenProduct(classic)}
-              style={{ willChange: 'transform, opacity' }}
-              className="flex flex-col border border-white/60 bg-cream text-left text-ink"
+              style={{
+                willChange: 'transform, opacity',
+                backgroundColor: 'var(--bg-card)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
+              className="theme-transition flex flex-col border text-left"
               aria-label={`Open ${classic.name} gallery`}
             >
               <MediaFrame
@@ -242,14 +254,16 @@ export default function UnboxingSection({ products, onOpenProduct }) {
                 loading="eager"
                 badge={classic.isPreview ? 'Design preview' : ''}
                 placeholderLabel={classic.name}
-                className="bg-mist"
               />
               <div className="px-3 py-2.5 sm:px-4 sm:py-3">
                 <span className="block font-serif text-[1.05rem] leading-tight sm:text-[1.25rem]">
                   {classic.name}
                 </span>
                 {classic.scent ? (
-                  <span className="mt-0.5 block text-[0.6875rem] tracking-[0.12em] uppercase text-ink/60">
+                  <span
+                    style={{ color: 'var(--text-secondary)' }}
+                    className="mt-0.5 block text-[0.6875rem] tracking-[0.12em] uppercase"
+                  >
                     {classic.scent}
                   </span>
                 ) : null}
@@ -262,8 +276,13 @@ export default function UnboxingSection({ products, onOpenProduct }) {
               ref={cardRightRef}
               type="button"
               onClick={() => onOpenProduct(gift)}
-              style={{ willChange: 'transform, opacity' }}
-              className="flex flex-col border border-white/60 bg-cream text-left text-ink"
+              style={{
+                willChange: 'transform, opacity',
+                backgroundColor: 'var(--bg-card)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
+              className="theme-transition flex flex-col border text-left"
               aria-label={`Open ${gift.name} gallery`}
             >
               <MediaFrame
@@ -273,14 +292,16 @@ export default function UnboxingSection({ products, onOpenProduct }) {
                 loading="eager"
                 badge={gift.isPreview ? 'Design preview' : ''}
                 placeholderLabel={gift.name}
-                className="bg-mist"
               />
               <div className="px-3 py-2.5 sm:px-4 sm:py-3">
                 <span className="block font-serif text-[1.05rem] leading-tight sm:text-[1.25rem]">
                   {gift.name}
                 </span>
                 {gift.scent ? (
-                  <span className="mt-0.5 block text-[0.6875rem] tracking-[0.12em] uppercase text-ink/60">
+                  <span
+                    style={{ color: 'var(--text-secondary)' }}
+                    className="mt-0.5 block text-[0.6875rem] tracking-[0.12em] uppercase"
+                  >
                     {gift.scent}
                   </span>
                 ) : null}
@@ -289,7 +310,7 @@ export default function UnboxingSection({ products, onOpenProduct }) {
           ) : null}
         </div>
 
-        {/* Fine-line Box SVG (sits beneath the rising cards) */}
+        {/* Fine-line Box SVG (stays powder blue; crisp stroke adapts for dark/light box contrast) */}
         <svg
           viewBox="0 0 260 220"
           fill="none"
@@ -324,7 +345,7 @@ export default function UnboxingSection({ products, onOpenProduct }) {
           <g ref={ribbonLeftRef}>
             <path
               d="M130 82C112 58 88 58 84 70C80 82 102 86 130 82Z"
-              stroke="white"
+              style={{ stroke: 'var(--box-stroke)' }}
               strokeWidth="1"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -333,7 +354,7 @@ export default function UnboxingSection({ products, onOpenProduct }) {
           <g ref={ribbonRightRef}>
             <path
               d="M130 82C148 58 172 58 176 70C180 82 158 86 130 82Z"
-              stroke="white"
+              style={{ stroke: 'var(--box-stroke)' }}
               strokeWidth="1"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -342,14 +363,14 @@ export default function UnboxingSection({ products, onOpenProduct }) {
           <path
             ref={ribbonTailLeftRef}
             d="M124 82C118 94 112 104 106 112"
-            stroke="white"
+            style={{ stroke: 'var(--box-stroke)' }}
             strokeWidth="1"
             strokeLinecap="round"
           />
           <path
             ref={ribbonTailRightRef}
             d="M136 82C142 94 148 104 154 112"
-            stroke="white"
+            style={{ stroke: 'var(--box-stroke)' }}
             strokeWidth="1"
             strokeLinecap="round"
           />
@@ -361,8 +382,10 @@ export default function UnboxingSection({ products, onOpenProduct }) {
               y="82"
               width="172"
               height="30"
-              fill="#9DB6CC"
-              stroke="white"
+              style={{
+                fill: 'var(--box-fill)',
+                stroke: 'var(--box-stroke)',
+              }}
               strokeWidth="1"
             />
           </g>
@@ -373,9 +396,11 @@ export default function UnboxingSection({ products, onOpenProduct }) {
             y="112"
             width="152"
             height="96"
-            fill="#9DB6CC"
-            fillOpacity="0.92"
-            stroke="white"
+            style={{
+              fill: 'var(--box-fill)',
+              stroke: 'var(--box-stroke)',
+            }}
+            fillOpacity="0.96"
             strokeWidth="1"
           />
 
@@ -386,17 +411,20 @@ export default function UnboxingSection({ products, onOpenProduct }) {
             y1="82"
             x2="130"
             y2="208"
-            stroke="white"
+            style={{ stroke: 'var(--box-stroke)' }}
             strokeWidth="1"
           />
         </svg>
       </div>
 
-      {/* Bottom Scroll Hint */}
+      {/* Bottom Scroll Hint (kept above the snow drift) */}
       <p
         ref={hintRef}
-        className="relative z-10 text-[0.75rem] tracking-[0.2em] uppercase text-white/85"
-        style={{ willChange: 'transform, opacity' }}
+        className="relative z-[36] text-[0.75rem] tracking-[0.2em] uppercase"
+        style={{
+          color: 'var(--text-hero-secondary)',
+          willChange: 'transform, opacity',
+        }}
       >
         Scroll to open
       </p>

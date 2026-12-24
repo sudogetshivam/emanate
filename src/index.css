@@ -16,23 +16,106 @@
   --spacing-container: 1200px;
 }
 
+/* Semantic Theme Variables — default light palette */
+:root {
+  --bg-main: #F3EFE6;
+  --bg-hero: #9DB6CC;
+  --bg-alt: rgba(232, 238, 243, 0.6);
+  --bg-card: #F3EFE6;
+  --bg-card-alt: rgba(232, 238, 243, 0.45);
+  --bg-header: rgba(243, 239, 230, 0.95);
+  --bg-header-hero: #9DB6CC;
+  --border-subtle: rgba(38, 49, 61, 0.15);
+  --border-strong: rgba(38, 49, 61, 0.35);
+  --text-primary: #26313D;
+  --text-secondary: rgba(38, 49, 61, 0.68);
+  --text-muted: rgba(38, 49, 61, 0.58);
+  --text-hero: #FFFFFF;
+  --text-hero-secondary: rgba(255, 255, 255, 0.86);
+  --border-header-hero: rgba(255, 255, 255, 0.25);
+  --btn-primary-bg: #26313D;
+  --btn-primary-text: #F3EFE6;
+  --box-fill: #9DB6CC;
+  --box-stroke: #FFFFFF;
+  --card-cover-bg: #9DB6CC;
+  --card-cover-text: #FFFFFF;
+  --card-cover-line: rgba(255, 255, 255, 0.45);
+  --modal-backdrop: rgba(38, 49, 61, 0.55);
+  --modal-close-bg: rgba(243, 239, 230, 0.95);
+  --placeholder-bg: #9DB6CC;
+  --placeholder-text: rgba(255, 255, 255, 0.85);
+  --placeholder-line: rgba(255, 255, 255, 0.45);
+  --glow-inner: rgba(246, 217, 160, 0.85);
+  --glow-mid: rgba(246, 217, 160, 0.28);
+  --footer-snow-pad: 0px;
+  --hero-bottom-pad: 0px;
+  color-scheme: light;
+}
+
+/* Winter Mode — soft Gangtok twilight palette (never pure black, no neon/pink) */
+html.winter {
+  --bg-main: #162032;
+  --bg-hero: #1E2B42;
+  --bg-alt: #1E2B42;
+  --bg-card: #23334D;
+  --bg-card-alt: #23334D;
+  --bg-header: rgba(22, 32, 50, 0.96);
+  --bg-header-hero: #1E2B42;
+  --border-subtle: #324766;
+  --border-strong: #4B678F;
+  --text-primary: #F0ECE3;
+  --text-secondary: #A9BFD4;
+  --text-muted: #A9BFD4;
+  --text-hero: #F0ECE3;
+  --text-hero-secondary: #A9BFD4;
+  --border-header-hero: #324766;
+  --btn-primary-bg: #F0ECE3;
+  --btn-primary-text: #162032;
+  --box-fill: #8BA4BA; /* Slightly muted powder blue */
+  --box-stroke: #162032; /* Dark navy on light box face for crisp readability */
+  --card-cover-bg: #8BA4BA; /* Muted powder blue card cover */
+  --card-cover-text: #162032; /* Dark navy logo on light box face */
+  --card-cover-line: rgba(22, 32, 50, 0.45);
+  --modal-backdrop: rgba(10, 16, 26, 0.72);
+  --modal-close-bg: rgba(35, 51, 77, 0.95);
+  --placeholder-bg: #23334D;
+  --placeholder-text: #A9BFD4;
+  --placeholder-line: rgba(169, 191, 212, 0.45);
+  --glow-inner: rgba(246, 217, 160, 0.95);
+  --glow-mid: rgba(246, 217, 160, 0.42);
+  --footer-snow-pad: 48px;
+  --hero-bottom-pad: 44px;
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  html.winter {
+    --footer-snow-pad: 64px;
+    --hero-bottom-pad: 56px;
+  }
+}
+
 @layer base {
   html {
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
     margin: 0;
     min-height: 100svh;
     overflow-x: clip;
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   h1,
@@ -50,6 +133,13 @@
     outline: 1px solid currentColor;
     outline-offset: 4px;
   }
+}
+
+/* Reusable smooth 0.6s theme transition helper */
+.theme-transition {
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Soft, unhurried motion defaults */

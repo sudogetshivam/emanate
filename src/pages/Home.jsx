@@ -8,17 +8,48 @@ import ProductGalleryModal from '../components/ProductGalleryModal';
 import InstagramGrid from '../components/InstagramGrid';
 import Reveal from '../components/Reveal';
 import ThankYouCard from '../components/ThankYouCard';
+import { useWinterMode } from '../context/WinterContext';
 import { products } from '../data/siteData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const candleProducts = products.filter((item) => item.category === 'candle');
 
+const LIGHT_START = '#9DB6CC';
+const LIGHT_END = '#F3EFE6';
+const WINTER_START = '#1E2B42';
+const WINTER_END = '#162032';
+
+function getThemeBackground(progress, isWinter) {
+  const from = isWinter ? WINTER_START : LIGHT_START;
+  const to = isWinter ? WINTER_END : LIGHT_END;
+  return gsap.utils.interpolate(from, to, progress);
+}
+
 export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const collectionRef = useRef(null);
+  const progressRef = useRef(0);
+  const { winterMode } = useWinterMode();
+  const winterRef = useRef(winterMode);
 
-  // Soft background transition from powder blue to cream as the collection arrives
+  useEffect(() => {
+    winterRef.current = winterMode;
+    const section = collectionRef.current;
+    if (!section) return;
+
+    // Smoothly transition the current background color without tearing down
+    // or resetting any ScrollTrigger / pinned unboxing position
+    const target = getThemeBackground(progressRef.current, winterMode);
+    gsap.to(section, {
+      backgroundColor: target,
+      duration: 0.6,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  }, [winterMode]);
+
+  // Single ScrollTrigger instance for the collection background transition
   useEffect(() => {
     const section = collectionRef.current;
     if (!section) return;
@@ -27,26 +58,31 @@ export default function Home() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          section,
-          { backgroundColor: '#9DB6CC' },
-          {
-            backgroundColor: '#F3EFE6',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'top 40%',
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-              refreshPriority: -1,
-            },
-          }
-        );
+        const trigger = ScrollTrigger.create({
+          trigger: section,
+          start: 'top bottom',
+          end: 'top 40%',
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          refreshPriority: -1,
+          onUpdate: (self) => {
+            progressRef.current = self.progress;
+            gsap.set(section, {
+              backgroundColor: getThemeBackground(self.progress, winterRef.current),
+            });
+          },
+        });
+        progressRef.current = trigger.progress;
+        gsap.set(section, {
+          backgroundColor: getThemeBackground(trigger.progress, winterRef.current),
+        });
       });
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.set(section, { backgroundColor: '#F3EFE6' });
+        progressRef.current = 1;
+        gsap.set(section, {
+          backgroundColor: winterRef.current ? WINTER_END : LIGHT_END,
+        });
       });
 
       return () => mm.revert();
@@ -65,27 +101,36 @@ export default function Home() {
 
   return (
     <div className="w-full">
-      {/* 1 & 2. Arrival + Pinned Unboxing Scroll Story */}
-      <UnboxingSection
-        products={candleProducts}
-        onOpenProduct={setSelectedProduct}
-      />
+      {/* 1 & 2. Arrival + Pinned Unboxing Scroll Story (hero backdrop stays behind z-20 snow) */}
+      <div
+        style={{ backgroundColor: 'var(--bg-hero)' }}
+        className="theme-transition relative"
+      >
+        <UnboxingSection
+          products={candleProducts}
+          onOpenProduct={setSelectedProduct}
+        />
+      </div>
 
-      {/* 3. Collection preview (background eases from powder blue to cream) */}
+      {/* 3. Collection preview (background eases between hero and main theme colors) */}
       <section
         ref={collectionRef}
         aria-labelledby="collection-heading"
-        className="w-full bg-cream px-5 py-20 sm:px-8 sm:py-24"
+        style={{ color: 'var(--text-primary)' }}
+        className="w-full px-5 py-20 sm:px-8 sm:py-24"
       >
         <div className="mx-auto max-w-[1200px]">
           <Reveal className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[0.75rem] tracking-[0.16em] uppercase text-ink/60">
+              <p
+                style={{ color: 'var(--text-secondary)' }}
+                className="text-[0.75rem] tracking-[0.16em] uppercase"
+              >
                 Candles
               </p>
               <h2
                 id="collection-heading"
-                className="mt-2 font-serif text-[2rem] leading-tight tracking-[0.02em] text-ink sm:text-[2.5rem]"
+                className="mt-2 font-serif text-[2rem] leading-tight tracking-[0.02em] sm:text-[2.5rem]"
               >
                 The Collection
               </h2>
@@ -93,7 +138,11 @@ export default function Home() {
 
             <Link
               to="/products"
-              className="inline-flex min-h-[44px] items-center border-b border-ink/40 text-[0.8125rem] tracking-[0.14em] uppercase text-ink transition-[opacity,border-color] duration-500 ease-emanate hover:border-ink hover:opacity-80"
+              style={{
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+              className="inline-flex min-h-[44px] items-center border-b text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,border-color] duration-500 ease-emanate hover:opacity-80"
             >
               See products
             </Link>
@@ -101,7 +150,7 @@ export default function Home() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
             {candleProducts.map((product, index) => (
-              <Reveal key={product.id} delay={index * 90} className="h-full">
+              <Reveal key={product.id} delay={index * 90} className="relative z-30 h-full">
                 <ProductCard
                   product={product}
                   onOpen={setSelectedProduct}

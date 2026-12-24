@@ -4,7 +4,14 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
   const coverImage = product.images?.[0];
 
   return (
-    <article className="group flex h-full flex-col border border-ink/15 bg-cream transition-[border-color,transform] duration-500 ease-emanate hover:border-ink/35 active:scale-[0.99]">
+    <article
+      style={{
+        backgroundColor: 'var(--bg-card)',
+        borderColor: 'var(--border-subtle)',
+        color: 'var(--text-primary)',
+      }}
+      className="theme-transition group relative z-30 flex h-full flex-col border active:scale-[0.99]"
+    >
       <button
         type="button"
         onClick={() => onOpen(product)}
@@ -23,34 +30,49 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
 
         <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
           <div>
-            <h2 className="font-serif text-[1.75rem] leading-tight tracking-[0.02em] text-ink sm:text-[2rem]">
+            <h2 className="font-serif text-[1.75rem] leading-tight tracking-[0.02em] sm:text-[2rem]">
               {product.name}
             </h2>
 
             {(product.scent || product.light) && (
-              <dl className="mt-5 space-y-2.5 border-t border-ink/15 pt-4 text-[0.875rem]">
+              <dl
+                style={{ borderColor: 'var(--border-subtle)' }}
+                className="mt-5 space-y-2.5 border-t pt-4 text-[0.875rem]"
+              >
                 {product.scent ? (
                   <div className="flex items-baseline justify-between gap-4">
-                    <dt className="text-[0.75rem] tracking-[0.14em] uppercase text-ink/60">
+                    <dt
+                      style={{ color: 'var(--text-secondary)' }}
+                      className="text-[0.75rem] tracking-[0.14em] uppercase"
+                    >
                       Scent
                     </dt>
-                    <dd className="text-ink">{product.scent}</dd>
+                    <dd>{product.scent}</dd>
                   </div>
                 ) : null}
 
                 {product.light ? (
                   <div className="flex items-baseline justify-between gap-4">
-                    <dt className="text-[0.75rem] tracking-[0.14em] uppercase text-ink/60">
+                    <dt
+                      style={{ color: 'var(--text-secondary)' }}
+                      className="text-[0.75rem] tracking-[0.14em] uppercase"
+                    >
                       Light
                     </dt>
-                    <dd className="text-ink">{product.light}</dd>
+                    <dd>{product.light}</dd>
                   </div>
                 ) : null}
               </dl>
             )}
           </div>
 
-          <span className="mt-6 inline-flex min-h-[44px] items-center justify-between border-t border-ink/15 pt-3 text-[0.75rem] tracking-[0.16em] uppercase text-ink/80">
+          <span
+            style={{
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
+            className="mt-6 inline-flex min-h-[44px] items-center justify-between border-t pt-3 text-[0.75rem] tracking-[0.16em] uppercase opacity-85"
+          >
             <span>View gallery</span>
             <span aria-hidden="true">→</span>
           </span>

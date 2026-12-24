@@ -10,15 +10,24 @@ export default function Products() {
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   return (
-    <section className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
+    <section
+      style={{ color: 'var(--text-primary)' }}
+      className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20"
+    >
       <Reveal as="header" className="max-w-[600px]">
-        <p className="text-[0.75rem] tracking-[0.18em] uppercase text-ink/60">
+        <p
+          style={{ color: 'var(--text-secondary)' }}
+          className="text-[0.75rem] tracking-[0.18em] uppercase"
+        >
           Candles
         </p>
-        <h1 className="mt-2 font-serif text-[2.5rem] leading-tight tracking-[0.02em] text-ink sm:text-[3.25rem]">
+        <h1 className="mt-2 font-serif text-[2.5rem] leading-tight tracking-[0.02em] sm:text-[3.25rem]">
           Products
         </h1>
-        <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink/75">
+        <p
+          style={{ color: 'var(--text-secondary)' }}
+          className="mt-4 text-[0.9375rem] leading-relaxed"
+        >
           Select either edition to view the gallery and enquire on Instagram.
         </p>
       </Reveal>
@@ -26,7 +35,7 @@ export default function Products() {
       {/* 1 column on mobile, 2 columns side by side on desktop */}
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
         {candleProducts.map((product, index) => (
-          <Reveal key={product.id} delay={index * 90} className="h-full">
+          <Reveal key={product.id} delay={index * 90} className="relative z-30 h-full">
             <ProductCard
               product={product}
               onOpen={setSelectedProduct}
