@@ -1,7 +1,7 @@
 import { siteInfo } from './siteData';
 
 export const AVATAR_SRCS = {
-  both: '/assets/shiro-kuro-pfp.png?v=3',
+  both: '/assets/shiro-kuro-pfp.png?v=4',
   Shiro: '/assets/shiro-pfp.png?v=1',
   Kuro: '/assets/kuro-pfp.png?v=1',
 };
