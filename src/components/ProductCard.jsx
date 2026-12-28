@@ -1,7 +1,7 @@
-import EditionArtwork from './EditionArtwork';
+import EditionPhoto from './EditionPhoto';
 
 export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
-  const coverImage = product.images?.[0];
+  const coverImage = product.collectionImages?.[0] ?? product.images?.[0];
 
   return (
     <article
@@ -18,7 +18,7 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
         className="flex w-full flex-1 flex-col text-left focus-visible:outline-offset-[-4px]"
         aria-label={`Open gallery for ${product.name}`}
       >
-        <EditionArtwork
+        <EditionPhoto
           product={product}
           image={coverImage}
           loading={loading}

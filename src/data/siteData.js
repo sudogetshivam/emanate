@@ -29,6 +29,13 @@ export const products = [
         label: 'Design preview',
       },
     ],
+    collectionImages: [
+      {
+        src: '/assets/classic-edition-1.jpg',
+        alt: 'EMA-nate Classic Edition Blue Vanilla candle in its open folding box (Design preview)',
+        label: 'Design preview',
+      },
+    ],
     instagramUrl: 'https://instagram.com/emanate.byema',
   },
   {
@@ -42,6 +49,13 @@ export const products = [
       {
         src: '/assets/gift-edition-1.png',
         alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box (Design preview)',
+        label: 'Design preview',
+      },
+    ],
+    collectionImages: [
+      {
+        src: '/assets/gift-edition-1.jpg',
+        alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box with lid beside it (Design preview)',
         label: 'Design preview',
       },
     ],

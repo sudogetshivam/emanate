@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import EditionArtwork from './EditionArtwork';
+import EditionPhoto from './EditionPhoto';
 import { siteInfo } from '../data/siteData';
 
 export default function ProductGalleryModal({ product, onClose }) {
@@ -7,7 +7,7 @@ export default function ProductGalleryModal({ product, onClose }) {
   const pointerStartX = useRef(null);
   const closeButtonRef = useRef(null);
 
-  const images = product?.images ?? [];
+  const images = product?.collectionImages ?? product?.images ?? [];
   const total = images.length;
 
   useEffect(() => {
@@ -127,7 +127,7 @@ export default function ProductGalleryModal({ product, onClose }) {
             >
               {images.map((image, index) => (
                 <div key={image.src} className="w-full shrink-0">
-                  <EditionArtwork
+                  <EditionPhoto
                     product={product}
                     image={image}
                     loading={index === 0 ? 'eager' : 'lazy'}
