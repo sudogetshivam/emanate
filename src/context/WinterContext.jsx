@@ -10,11 +10,12 @@ const WinterContext = createContext({
 
 export function WinterProvider({ children }) {
   const [winterMode, setWinterMode] = useState(() => {
-    if (typeof window === 'undefined') return false;
+    if (typeof window === 'undefined') return true;
     try {
-      return window.localStorage.getItem(STORAGE_KEY) === 'true';
+      // Winter Mode is the default unless the visitor explicitly chose Summer.
+      return window.localStorage.getItem(STORAGE_KEY) !== 'false';
     } catch {
-      return false;
+      return true;
     }
   });
 
@@ -30,6 +31,12 @@ export function WinterProvider({ children }) {
       window.localStorage.setItem(STORAGE_KEY, String(winterMode));
     } catch {
       // Ignore storage errors (private browsing)
+    }
+
+    // Keep the browser UI color in sync with the active theme
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.setAttribute('content', winterMode ? '#162032' : '#9DB6CC');
     }
 
     // Update ScrollTrigger positions after footer snow-clearance padding changes

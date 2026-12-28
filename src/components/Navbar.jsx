@@ -46,6 +46,29 @@ function SnowflakeIcon({ className = '' }) {
   );
 }
 
+function SunIcon({ className = '' }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Clean 1px thin-line sun matching the snowflake weight */}
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1" />
+      <path
+        d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7.1 7.1M16.9 16.9L18.7 18.7M18.7 5.3L16.9 7.1M7.1 16.9L5.3 18.7"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export default function Navbar({ isLightOnBlue = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -115,10 +138,8 @@ export default function Navbar({ isLightOnBlue = false }) {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `inline-flex min-h-[44px] items-center border-b text-[0.875rem] tracking-[0.14em] uppercase transition-[opacity,border-color] duration-500 ease-emanate ${
-                    isActive
-                      ? 'border-current opacity-100'
-                      : 'border-transparent opacity-75 hover:opacity-100'
+                  `nav-link inline-flex min-h-[44px] items-center text-[0.875rem] tracking-[0.14em] uppercase transition-opacity duration-500 ease-emanate ${
+                    isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'
                   }`
                 }
               >
@@ -129,8 +150,7 @@ export default function Navbar({ isLightOnBlue = false }) {
             <button
               type="button"
               onClick={toggleWinterMode}
-              aria-pressed={winterMode}
-              aria-label={winterMode ? 'Turn off Winter Mode' : 'Turn on Winter Mode'}
+              aria-label={winterMode ? 'Switch to Summer mode' : 'Switch to Winter mode'}
               style={{
                 borderColor: winterMode
                   ? 'var(--color-warm-glow)'
@@ -141,8 +161,8 @@ export default function Navbar({ isLightOnBlue = false }) {
               }}
               className="theme-transition inline-flex min-h-[44px] items-center gap-2 border px-3.5 text-[0.75rem] tracking-[0.14em] uppercase hover:opacity-90 active:scale-[0.98]"
             >
-              <SnowflakeIcon />
-              <span>Winter</span>
+              {winterMode ? <SunIcon /> : <SnowflakeIcon />}
+              <span>{winterMode ? 'Summer' : 'Winter'}</span>
             </button>
           </nav>
 
@@ -212,16 +232,25 @@ export default function Navbar({ isLightOnBlue = false }) {
             style={{ borderColor: 'var(--border-subtle)' }}
             className="flex flex-col border-t"
           >
-            {navLinks.map((item) => (
+            {navLinks.map((item, index) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 onClick={() => setMenuOpen(false)}
-                style={{ borderColor: 'var(--border-subtle)' }}
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  transitionDelay: menuOpen ? `${110 + index * 55}ms` : '0ms',
+                }}
                 className={({ isActive }) =>
-                  `flex min-h-[56px] items-center justify-between border-b font-serif text-[1.75rem] tracking-[0.04em] transition-opacity duration-500 ease-emanate ${
-                    isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
+                  `flex min-h-[56px] items-center justify-between border-b font-serif text-[1.75rem] tracking-[0.04em] transition-[opacity,transform] duration-500 ease-emanate ${
+                    menuOpen ? 'translate-y-0' : 'translate-y-3'
+                  } ${
+                    menuOpen
+                      ? isActive
+                        ? 'opacity-100'
+                        : 'opacity-70 hover:opacity-100'
+                      : 'opacity-0'
                   }`
                 }
               >
@@ -237,19 +266,21 @@ export default function Navbar({ isLightOnBlue = false }) {
           <button
             type="button"
             onClick={toggleWinterMode}
-            aria-pressed={winterMode}
-            aria-label={winterMode ? 'Turn off Winter Mode' : 'Turn on Winter Mode'}
+            aria-label={winterMode ? 'Switch to Summer mode' : 'Switch to Winter mode'}
             style={{
               borderColor: winterMode ? 'var(--color-warm-glow)' : 'var(--border-subtle)',
               color: winterMode ? 'var(--color-warm-glow)' : 'var(--text-primary)',
+              transitionDelay: menuOpen ? `${110 + navLinks.length * 55}ms` : '0ms',
             }}
-            className="theme-transition mt-8 flex min-h-[52px] w-full items-center justify-between border px-4 text-[0.8125rem] tracking-[0.16em] uppercase active:scale-[0.99]"
+            className={`mt-8 flex min-h-[52px] w-full items-center justify-between border px-4 text-[0.8125rem] tracking-[0.16em] uppercase transition-[opacity,transform,border-color,color] duration-500 ease-emanate active:scale-[0.99] ${
+              menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+            }`}
           >
             <span className="inline-flex items-center gap-2.5">
-              <SnowflakeIcon />
-              <span>Winter</span>
+              {winterMode ? <SunIcon /> : <SnowflakeIcon />}
+              <span>{winterMode ? 'Summer' : 'Winter'}</span>
             </span>
-            <span className="opacity-75">{winterMode ? 'On' : 'Off'}</span>
+            <span className="opacity-75">Switch</span>
           </button>
         </div>
 
@@ -257,8 +288,11 @@ export default function Navbar({ isLightOnBlue = false }) {
           style={{
             borderColor: 'var(--border-subtle)',
             color: 'var(--text-secondary)',
+            transitionDelay: menuOpen ? `${160 + navLinks.length * 55}ms` : '0ms',
           }}
-          className="flex items-center justify-between border-t pt-6 text-[0.8125rem] tracking-[0.12em] uppercase"
+          className={`flex items-center justify-between border-t pt-6 text-[0.8125rem] tracking-[0.12em] uppercase transition-[opacity,transform] duration-500 ease-emanate ${
+            menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+          }`}
         >
           <span>Gangtok</span>
           <a

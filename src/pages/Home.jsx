@@ -142,9 +142,15 @@ export default function Home() {
                 borderColor: 'var(--border-strong)',
                 color: 'var(--text-primary)',
               }}
-              className="inline-flex min-h-[44px] items-center border-b text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,border-color] duration-500 ease-emanate hover:opacity-80"
+              className="group inline-flex min-h-[44px] items-center gap-2 border-b text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,border-color] duration-500 ease-emanate hover:opacity-80"
             >
               See products
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-500 ease-emanate group-hover:translate-x-1"
+              >
+                →
+              </span>
             </Link>
           </Reveal>
 

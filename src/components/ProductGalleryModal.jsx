@@ -69,7 +69,7 @@ export default function ProductGalleryModal({ product, onClose }) {
   return (
     <div
       style={{ backgroundColor: 'var(--modal-backdrop)' }}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
+      className="modal-backdrop-in fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gallery-product-title"
@@ -81,7 +81,7 @@ export default function ProductGalleryModal({ product, onClose }) {
           borderColor: 'var(--border-subtle)',
           color: 'var(--text-primary)',
         }}
-        className="theme-transition relative flex max-h-[92svh] w-full max-w-[960px] flex-col overflow-y-auto border md:grid md:grid-cols-12"
+        className="modal-panel-in theme-transition relative flex max-h-[92svh] w-full max-w-[960px] flex-col overflow-y-auto border md:grid md:grid-cols-12"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Close button */}

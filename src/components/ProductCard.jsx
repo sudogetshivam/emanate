@@ -10,7 +10,7 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
         borderColor: 'var(--border-subtle)',
         color: 'var(--text-primary)',
       }}
-      className="theme-transition group relative z-30 flex h-full flex-col border active:scale-[0.99]"
+      className="card-lift group relative z-30 flex h-full flex-col border"
     >
       <button
         type="button"
@@ -74,7 +74,12 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
             className="mt-6 inline-flex min-h-[44px] items-center justify-between border-t pt-3 text-[0.75rem] tracking-[0.16em] uppercase opacity-85"
           >
             <span>View gallery</span>
-            <span aria-hidden="true">→</span>
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-500 ease-emanate group-hover:translate-x-1"
+            >
+              →
+            </span>
           </span>
         </div>
       </button>

@@ -38,9 +38,15 @@ export default function InstagramGrid() {
               borderColor: 'var(--border-strong)',
               color: 'var(--text-primary)',
             }}
-            className="inline-flex min-h-[44px] items-center border-b text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,border-color] duration-500 ease-emanate hover:opacity-80"
+            className="group inline-flex min-h-[44px] items-center gap-2 border-b text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,border-color] duration-500 ease-emanate hover:opacity-80"
           >
             Follow on Instagram
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-500 ease-emanate group-hover:translate-x-1"
+            >
+              →
+            </span>
           </a>
         </Reveal>
 
@@ -57,7 +63,7 @@ export default function InstagramGrid() {
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--text-primary)',
                 }}
-                className="theme-transition group flex h-full flex-col border active:scale-[0.99]"
+                className="card-lift group flex h-full flex-col border"
                 aria-label={post.caption}
               >
                 <MediaFrame
