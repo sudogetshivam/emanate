@@ -1,6 +1,11 @@
 import { siteInfo } from './siteData';
 
-export const AVATAR_SRC = '/assets/shiro-kuro-pfp.png?v=2';
+export const AVATAR_SRCS = {
+  both: '/assets/shiro-kuro-pfp.png?v=3',
+  Shiro: '/assets/shiro-pfp.png?v=1',
+  Kuro: '/assets/kuro-pfp.png?v=1',
+};
+export const AVATAR_SRC = AVATAR_SRCS.both;
 
 export const INSTAGRAM_URL =
   (import.meta.env.VITE_INSTAGRAM_URL || '').trim() ||

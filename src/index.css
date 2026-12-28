@@ -402,16 +402,6 @@ html.winter {
   user-select: none;
 }
 
-.sk-avatar-shiro img {
-  object-position: 22% 40%;
-  transform: translate(40%, 21%) scale(2.1);
-}
-
-.sk-avatar-kuro img {
-  object-position: 78% 40%;
-  transform: translate(-40%, 21%) scale(2.1);
-}
-
 .sk-avatar-fallback {
   font-family: var(--font-serif);
   font-weight: 500;

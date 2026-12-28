@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AVATAR_SRC } from '../data/chatData';
+import { AVATAR_SRCS } from '../data/chatData';
 
 const FALLBACK_LABEL = {
   both: 'S&K',
@@ -10,6 +10,7 @@ const FALLBACK_LABEL = {
 export default function ShiroKuroAvatar({ speaker = 'both', size = 32, className = '' }) {
   const [failed, setFailed] = useState(false);
   const frame = speaker === 'Shiro' ? 'sk-avatar-shiro' : speaker === 'Kuro' ? 'sk-avatar-kuro' : '';
+  const src = AVATAR_SRCS[speaker] || AVATAR_SRCS.both;
   const fontSize = Math.max(10, Math.round(size * 0.34));
 
   return (
@@ -20,7 +21,8 @@ export default function ShiroKuroAvatar({ speaker = 'both', size = 32, className
     >
       {!failed ? (
         <img
-          src={AVATAR_SRC}
+          key={src}
+          src={src}
           alt=""
           draggable="false"
           onError={() => setFailed(true)}
