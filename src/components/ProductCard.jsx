@@ -1,4 +1,4 @@
-import MediaFrame from './MediaFrame';
+import EditionArtwork from './EditionArtwork';
 
 export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
   const coverImage = product.images?.[0];
@@ -18,14 +18,10 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
         className="flex w-full flex-1 flex-col text-left focus-visible:outline-offset-[-4px]"
         aria-label={`Open gallery for ${product.name}`}
       >
-        <MediaFrame
-          src={coverImage?.src}
-          alt={coverImage?.alt || `${product.name} candle`}
-          aspectClass="aspect-[4/5]"
+        <EditionArtwork
+          product={product}
+          image={coverImage}
           loading={loading}
-          badge={product.isPreview ? 'Design preview' : ''}
-          placeholderLabel={product.name}
-          imgClassName="transition-transform duration-700 ease-emanate group-hover:scale-[1.03]"
         />
 
         <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">

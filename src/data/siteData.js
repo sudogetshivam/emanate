@@ -24,13 +24,8 @@ export const products = [
     isPreview: true,
     images: [
       {
-        src: '/assets/classic-edition-1.jpg',
-        alt: 'EMA-nate Classic Edition candle — front view (Design preview)',
-        label: 'Design preview',
-      },
-      {
-        src: '/assets/classic-edition-2.jpg',
-        alt: 'EMA-nate Classic Edition candle — detail view (Design preview)',
+        src: '/assets/classic-edition-1.png',
+        alt: 'EMA-nate Classic Edition Blue Vanilla candle in its folding box (Design preview)',
         label: 'Design preview',
       },
     ],
@@ -45,13 +40,8 @@ export const products = [
     isPreview: true,
     images: [
       {
-        src: '/assets/gift-edition-1.jpg',
-        alt: 'EMA-nate Gift Edition candle box — closed view (Design preview)',
-        label: 'Design preview',
-      },
-      {
-        src: '/assets/gift-edition-2.jpg',
-        alt: 'EMA-nate Gift Edition candle box — open view (Design preview)',
+        src: '/assets/gift-edition-1.png',
+        alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box (Design preview)',
         label: 'Design preview',
       },
     ],

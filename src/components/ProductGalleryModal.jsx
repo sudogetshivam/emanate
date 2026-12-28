@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import MediaFrame from './MediaFrame';
+import EditionArtwork from './EditionArtwork';
 import { siteInfo } from '../data/siteData';
 
 export default function ProductGalleryModal({ product, onClose }) {
@@ -127,13 +127,10 @@ export default function ProductGalleryModal({ product, onClose }) {
             >
               {images.map((image, index) => (
                 <div key={image.src} className="w-full shrink-0">
-                  <MediaFrame
-                    src={image.src}
-                    alt={image.alt}
-                    aspectClass="aspect-[4/5]"
+                  <EditionArtwork
+                    product={product}
+                    image={image}
                     loading={index === 0 ? 'eager' : 'lazy'}
-                    badge={image.label || (product.isPreview ? 'Design preview' : '')}
-                    placeholderLabel={`${product.name} — ${index + 1} / ${total}`}
                   />
                 </div>
               ))}

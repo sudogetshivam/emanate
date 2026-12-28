@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Logo from './Logo';
-import MediaFrame from './MediaFrame';
+import EditionArtwork from './EditionArtwork';
 import { siteInfo } from '../data/siteData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -244,16 +244,13 @@ export default function UnboxingSection({ products, onOpenProduct }) {
                 borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
-              className="theme-transition flex flex-col border text-left"
+              className="edition-card group theme-transition flex flex-col border text-left"
               aria-label={`Open ${classic.name} gallery`}
             >
-              <MediaFrame
-                src={classic.images?.[0]?.src}
-                alt={classic.images?.[0]?.alt || classic.name}
-                aspectClass="aspect-[4/5]"
+              <EditionArtwork
+                product={classic}
+                image={classic.images?.[0]}
                 loading="eager"
-                badge={classic.isPreview ? 'Design preview' : ''}
-                placeholderLabel={classic.name}
               />
               <div className="px-3 py-2.5 sm:px-4 sm:py-3">
                 <span className="block font-serif text-[1.05rem] leading-tight sm:text-[1.25rem]">
@@ -282,16 +279,13 @@ export default function UnboxingSection({ products, onOpenProduct }) {
                 borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
-              className="theme-transition flex flex-col border text-left"
+              className="edition-card group theme-transition flex flex-col border text-left"
               aria-label={`Open ${gift.name} gallery`}
             >
-              <MediaFrame
-                src={gift.images?.[0]?.src}
-                alt={gift.images?.[0]?.alt || gift.name}
-                aspectClass="aspect-[4/5]"
+              <EditionArtwork
+                product={gift}
+                image={gift.images?.[0]}
                 loading="eager"
-                badge={gift.isPreview ? 'Design preview' : ''}
-                placeholderLabel={gift.name}
               />
               <div className="px-3 py-2.5 sm:px-4 sm:py-3">
                 <span className="block font-serif text-[1.05rem] leading-tight sm:text-[1.25rem]">

@@ -9,8 +9,11 @@ export default function MediaFrame({
   placeholderLabel = '',
   className = '',
   imgClassName = '',
+  imgFit = 'cover',
+  children = null,
 }) {
   const [failed, setFailed] = useState(false);
+  const fitClass = imgFit === 'contain' ? 'object-contain' : 'object-cover';
 
   return (
     <div
@@ -24,7 +27,7 @@ export default function MediaFrame({
           loading={loading}
           decoding="async"
           onError={() => setFailed(true)}
-          className={`h-full w-full object-cover ${imgClassName}`}
+          className={`h-full w-full ${fitClass} ${imgClassName}`}
         />
       ) : (
         <div
@@ -49,8 +52,10 @@ export default function MediaFrame({
         </div>
       )}
 
+      {children}
+
       {badge ? (
-        <span className="pointer-events-none absolute top-3 left-3 border border-white/50 bg-[#162032]/55 px-2.5 py-1 text-[0.6875rem] tracking-[0.14em] uppercase text-white backdrop-blur-[2px]">
+        <span className="media-frame-badge pointer-events-none absolute top-3 left-3 border border-white/50 bg-[#162032]/55 px-2.5 py-1 text-[0.6875rem] tracking-[0.14em] uppercase text-white backdrop-blur-[2px]">
           {badge}
         </span>
       ) : null}
