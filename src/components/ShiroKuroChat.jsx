@@ -121,6 +121,11 @@ export default function ShiroKuroChat() {
 
   const [input, setInput] = useState('');
   const [launcherReady, setLauncherReady] = useState(false);
+  const [mobileViewport, setMobileViewport] = useState({
+    keyboardOpen: false,
+    height: 0,
+    top: 0,
+  });
   const isMobile = useIsMobile();
 
   const launcherRef = useRef(null);
@@ -129,6 +134,7 @@ export default function ShiroKuroChat() {
   const threadRef = useRef(null);
   const wasOpenRef = useRef(false);
   const didInitialHookRef = useRef(false);
+  const keyboardBaselineRef = useRef(0);
 
   // Track internal route visits without reloading the tab (chat memory stays intact)
   useEffect(() => {
@@ -177,6 +183,101 @@ export default function ShiroKuroChat() {
     };
   }, [isOpen, isMobile]);
 
+  // Keep the mobile sheet anchored above the soft keyboard.
+  // visualViewport handles browsers that overlay the keyboard (iOS Safari, Chrome default);
+  // interactive-widget=resizes-content handles browsers that resize the layout viewport.
+  useEffect(() => {
+    if (!isOpen || !isMobile) {
+      keyboardBaselineRef.current = 0;
+      setMobileViewport((prev) =>
+        prev.keyboardOpen || prev.height !== 0 || prev.top !== 0
+          ? { keyboardOpen: false, height: 0, top: 0 }
+          : prev
+      );
+      return undefined;
+    }
+
+    const input = inputRef.current;
+    const viewport = window.visualViewport;
+    let frame = 0;
+    let lastWidth = window.innerWidth;
+
+    const updateViewport = () => {
+      frame = 0;
+      const currentViewport = window.visualViewport;
+      const height = currentViewport ? currentViewport.height : window.innerHeight;
+      const top = currentViewport ? currentViewport.offsetTop : 0;
+      const width = window.innerWidth;
+      const widthChanged = Math.abs(width - lastWidth) > 8;
+      lastWidth = width;
+
+      const inputFocused = document.activeElement === inputRef.current;
+
+      if (!inputFocused) {
+        keyboardBaselineRef.current = height;
+        setMobileViewport((prev) =>
+          prev.keyboardOpen || prev.height !== 0 || prev.top !== 0
+            ? { keyboardOpen: false, height: 0, top: 0 }
+            : prev
+        );
+        return;
+      }
+
+      if (widthChanged || keyboardBaselineRef.current === 0) {
+        keyboardBaselineRef.current = height;
+      } else if (height > keyboardBaselineRef.current) {
+        keyboardBaselineRef.current = height;
+      }
+
+      const keyboardOpen = keyboardBaselineRef.current - height > 100;
+      if (!keyboardOpen) {
+        setMobileViewport((prev) =>
+          prev.keyboardOpen || prev.height !== 0 || prev.top !== 0
+            ? { keyboardOpen: false, height: 0, top: 0 }
+            : prev
+        );
+        return;
+      }
+
+      const next = {
+        keyboardOpen: true,
+        height: Math.round(height),
+        top: Math.round(top),
+      };
+      setMobileViewport((prev) =>
+        prev.keyboardOpen === next.keyboardOpen &&
+        prev.height === next.height &&
+        prev.top === next.top
+          ? prev
+          : next
+      );
+    };
+
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateViewport);
+    };
+
+    scheduleUpdate();
+
+    input?.addEventListener('focus', scheduleUpdate);
+    input?.addEventListener('blur', scheduleUpdate);
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('orientationchange', scheduleUpdate);
+    viewport?.addEventListener('resize', scheduleUpdate);
+    viewport?.addEventListener('scroll', scheduleUpdate);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      input?.removeEventListener('focus', scheduleUpdate);
+      input?.removeEventListener('blur', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('orientationchange', scheduleUpdate);
+      viewport?.removeEventListener('resize', scheduleUpdate);
+      viewport?.removeEventListener('scroll', scheduleUpdate);
+    };
+  }, [isOpen, isMobile]);
+
   // Clicking/tapping anywhere outside the panel closes the chat and shows the goodbye bubble
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -204,10 +305,12 @@ export default function ShiroKuroChat() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closeChat]);
 
-  // Move focus into the chat on open and return it to the launcher on close
+  // Move focus into the chat on desktop open and return it to the launcher on close.
+  // On mobile we let the user tap the input themselves so the keyboard doesn't cover the sheet on open.
   useEffect(() => {
     if (isOpen) {
       wasOpenRef.current = true;
+      if (isMobile) return undefined;
       const timer = window.setTimeout(() => {
         inputRef.current?.focus({ preventScroll: true });
       }, 320);
@@ -215,10 +318,11 @@ export default function ShiroKuroChat() {
     }
     if (wasOpenRef.current) {
       wasOpenRef.current = false;
+      inputRef.current?.blur();
       launcherRef.current?.focus({ preventScroll: true });
     }
     return undefined;
-  }, [isOpen]);
+  }, [isOpen, isMobile]);
 
   // Smooth auto-scroll inside the message thread only
   useEffect(() => {
@@ -233,6 +337,17 @@ export default function ShiroKuroChat() {
       behavior: reduced ? 'auto' : 'smooth',
     });
   }, [messages, isTyping, isOpen]);
+
+  // Keep the newest message in view as the mobile keyboard opens or resizes the sheet
+  useEffect(() => {
+    if (!isOpen || !isMobile || !mobileViewport.keyboardOpen) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      const node = threadRef.current;
+      if (!node) return;
+      node.scrollTop = node.scrollHeight;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isOpen, isMobile, mobileViewport.keyboardOpen, mobileViewport.height]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -249,6 +364,13 @@ export default function ShiroKuroChat() {
   };
 
   const bubbleVisible = bubbleMode !== 'hidden';
+  const keyboardOpen = isMobile && isOpen && mobileViewport.keyboardOpen;
+  const panelStyle = keyboardOpen
+    ? {
+        '--sk-vv-height': `${mobileViewport.height}px`,
+        '--sk-vv-top': `${mobileViewport.top}px`,
+      }
+    : undefined;
 
   return (
     <>
@@ -266,7 +388,10 @@ export default function ShiroKuroChat() {
         aria-label="Chat with Shiro and Kuro"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`sk-panel ${isOpen ? 'sk-open' : ''}`}
+        className={`sk-panel ${isOpen ? 'sk-open' : ''} ${
+          keyboardOpen ? 'sk-keyboard-open' : ''
+        }`}
+        style={panelStyle}
       >
         <div className="sk-drag-handle" aria-hidden="true">
           <span />

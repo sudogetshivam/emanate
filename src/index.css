@@ -678,6 +678,25 @@ html.winter {
   }
 }
 
+/* Mobile soft keyboard: pin the sheet inside the visible viewport, above the keyboard */
+@media (max-width: 767px) {
+  .sk-panel.sk-keyboard-open {
+    top: calc(var(--sk-vv-top, 0px) + 6px);
+    bottom: auto;
+    height: calc(var(--sk-vv-height, 100dvh) - 12px);
+    max-height: calc(var(--sk-vv-height, 100dvh) - 12px);
+    min-height: 0;
+  }
+
+  .sk-panel.sk-keyboard-open .sk-drag-handle {
+    padding-top: 6px;
+  }
+
+  .sk-panel.sk-keyboard-open .sk-input-area {
+    padding-bottom: 8px;
+  }
+}
+
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .sk-panel {
     background: color-mix(in srgb, var(--sk-surface) 92%, transparent);
