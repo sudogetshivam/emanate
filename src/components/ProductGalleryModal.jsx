@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import EditionPhoto from './EditionPhoto';
-import { siteInfo } from '../data/siteData';
+import { copyBuyMessage, getBuyUrl } from '../utils/buyLink';
 
 export default function ProductGalleryModal({ product, onClose }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -64,15 +64,10 @@ export default function ProductGalleryModal({ product, onClose }) {
     if (deltaX > 0) goPrev();
   };
 
-  const dmUsername = (product.instagramHandle || siteInfo.instagramHandle || 'emanate.byema')
-    .replace(/^@/, '');
-  const buyMessage = `Hi EMA-nate! I'm interested in buying the ${product.name} candle. Could you please share the availability and ordering details?`;
-  const buyUrl = `https://ig.me/m/${dmUsername}?text=${encodeURIComponent(buyMessage)}`;
+  const buyUrl = getBuyUrl(product);
 
   const handleBuyClick = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(buyMessage).catch(() => {});
-    }
+    copyBuyMessage(product);
   };
 
   return (
@@ -213,6 +208,12 @@ export default function ProductGalleryModal({ product, onClose }) {
             >
               {product.name}
             </h2>
+
+            {typeof product.price === 'number' ? (
+              <p className="mt-3 font-serif text-[1.375rem] leading-none tracking-[0.02em]">
+                ₹{product.price.toLocaleString('en-IN')}
+              </p>
+            ) : null}
 
             {product.features?.length ? (
               <div

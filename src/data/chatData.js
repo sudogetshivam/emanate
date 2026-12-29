@@ -74,7 +74,7 @@ export const QUICK_CHIPS = [
 export const SCRIPTED_REPLIES = {
   about: `${siteInfo.aboutStatement} We hand-pour Blue Vanilla soy candles in ${siteInfo.location}: the Classic Edition comes in a folding box, and the Gift Edition comes in a rigid box. You can see both on the Products page.`,
   care: "A few gentle tips: trim the wick to about 5 mm before each burn, let the first burn melt the wax evenly across the top (about two hours), and keep it away from drafts, pets, and anything flammable. Never leave a candle unattended, and let the glass cool fully before relighting.",
-  order: `We take orders and enquiries through Instagram — message ${INSTAGRAM_HANDLE} and Ema will help you directly. Prices and shipping aren't listed here, so Instagram is the best place to ask.`,
+  order: `We take orders and enquiries through Instagram — tap Buy Now on a product card or message ${INSTAGRAM_HANDLE} and Ema will help you directly. The Classic Edition is ₹399; the Gift Edition is coming soon. Delivery and payment are confirmed in Instagram DMs.`,
   ratePrompt:
     "Go on then—how's your day treating you? Pick the closest one and I'll give you my professional cat verdict.",
 };
@@ -212,7 +212,7 @@ STRICT SPEAKER ROUTING (follow exactly):
 Verified facts (never invent anything beyond these):
 - Brand: ${siteInfo.brandName}. Tagline: ${siteInfo.tagline}. Meaning: ${siteInfo.aboutStatement}
 - Location: ${siteInfo.location}. Shiro and Kuro are the brand's two pet cats living with Ema in Gangtok. There is no physical storefront — EMA-nate is online via Instagram.
-- Products: hand-poured Blue Vanilla soy candles in two editions — Classic Edition (folding box) and Gift Edition (rigid box).
+- Products: hand-poured Blue Vanilla soy candles in two editions — Classic Edition (₹399, 100 ml, folding box, standard packaging, cotton wick) and Gift Edition (coming soon, 220 ml, rigid gift box, premium packaging, vanilla scent with added toppings, wooden wick).
 - Orders/contact: Instagram ${INSTAGRAM_HANDLE} (${INSTAGRAM_URL}).
 - Song picks from Ema's playlist (mention at most 2 of these titles in any single reply, and never invent other songs): ${SONG_PICKS.map((song) => `"${song}"`).join(', ')}.
 - Blue Vanilla is ONLY the product/scent name. Do NOT describe its aroma, fragrance notes, ingredients, color, or what it smells like beyond calling it "our Blue Vanilla scent" / "Blue Vanilla soy candle".

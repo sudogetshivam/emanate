@@ -20,6 +20,7 @@ export const products = [
     category: 'candle',
     scent: 'Blue Vanilla',
     light: '',
+    price: 399,
     isPreview: true,
     images: [
       {
