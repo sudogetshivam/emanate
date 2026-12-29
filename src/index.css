@@ -678,6 +678,60 @@ html.winter {
   }
 }
 
+/* About page FAQ accordion */
+.faq-trigger {
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+.faq-trigger:hover {
+  opacity: 0.78;
+}
+
+.faq-icon {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(180deg);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease, visibility 0s linear 0.45s;
+}
+
+.faq-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease 0.04s, visibility 0s linear 0s;
+}
+
+.faq-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-panel-content {
+  transform: translateY(-8px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-panel.is-open .faq-panel-content {
+  transform: translateY(0);
+}
+
 /* Gallery feature rows: staggered fade-in from top to bottom */
 .gallery-feature {
   opacity: 0;
@@ -774,6 +828,13 @@ html.winter {
     animation: none !important;
     opacity: 1;
     transform: none;
+  }
+
+  .faq-panel,
+  .faq-panel-content,
+  .faq-icon,
+  .faq-trigger {
+    transition: none !important;
   }
 
   *,
