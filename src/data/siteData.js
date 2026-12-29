@@ -2,7 +2,6 @@ export const siteInfo = {
   brandName: 'EMA-nate',
   altName: 'Emanate',
   tagline: 'Scent & Light',
-  arrivalText: 'Something soft is coming, 25.12',
   location: 'Gangtok',
   instagramHandle: '@emanate.byema',
   instagramUrl: 'https://instagram.com/emanate.byema',
@@ -36,6 +35,12 @@ export const products = [
         label: 'Design preview',
       },
     ],
+    features: [
+      '100 ml',
+      'Standard packaging',
+      'Vanilla scent',
+      'Cotton wick',
+    ],
     instagramUrl: 'https://instagram.com/emanate.byema',
   },
   {
@@ -48,16 +53,22 @@ export const products = [
     images: [
       {
         src: '/assets/gift-edition-1.png',
-        alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box (Design preview)',
-        label: 'Design preview',
+        alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box (Coming Soon)',
+        label: 'Coming Soon',
       },
     ],
     collectionImages: [
       {
         src: '/assets/gift-edition-1.jpg',
-        alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box with lid beside it (Design preview)',
-        label: 'Design preview',
+        alt: 'EMA-nate Gift Edition Blue Vanilla candle in its rigid gift box with lid beside it (Coming Soon)',
+        label: 'Coming Soon',
       },
+    ],
+    features: [
+      '220 ml',
+      'Premium packaging',
+      'Vanilla scent with added toppings',
+      'Wooden wick',
     ],
     instagramUrl: 'https://instagram.com/emanate.byema',
   },
@@ -68,7 +79,7 @@ export const instagramPosts = [
     id: 'ig-1',
     image: '/assets/ig-sample-1.jpg',
     alt: 'EMA-nate sample Instagram post 1 — soft light and scent study',
-    caption: 'Sample post — Something soft is coming, 25.12.',
+    caption: 'Sample post — Soft light, quietly poured.',
     link: 'https://instagram.com/emanate.byema',
     productId: 'classic-edition',
     isSample: true,

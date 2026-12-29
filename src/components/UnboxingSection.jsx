@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Logo from './Logo';
 import EditionArtwork from './EditionArtwork';
-import { siteInfo } from '../data/siteData';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -203,15 +202,9 @@ export default function UnboxingSection({ products, onOpenProduct }) {
       }}
       className="theme-transition relative z-30 flex min-h-[calc(100svh-76px)] w-full flex-col items-center justify-between overflow-x-clip px-5 pt-10 text-center sm:px-8 sm:pt-12"
     >
-      {/* Top Arrival headline — gentle one-time fade */}
+      {/* Top brand mark — gentle one-time fade */}
       <div className="arrival-fade relative z-10 flex flex-col items-center">
         <Logo variant="current" size="lg" />
-        <p
-          style={{ color: 'var(--text-hero)' }}
-          className="mt-4 font-serif text-[1.25rem] tracking-[0.04em] opacity-95 sm:mt-5 sm:text-[1.5rem]"
-        >
-          {siteInfo.arrivalText}
-        </p>
       </div>
 
       {/* Central Unboxing Stage */}

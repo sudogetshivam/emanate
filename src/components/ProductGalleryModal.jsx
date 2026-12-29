@@ -64,12 +64,21 @@ export default function ProductGalleryModal({ product, onClose }) {
     if (deltaX > 0) goPrev();
   };
 
-  const igUrl = product.instagramUrl || siteInfo.instagramUrl;
+  const dmUsername = (product.instagramHandle || siteInfo.instagramHandle || 'emanate.byema')
+    .replace(/^@/, '');
+  const buyMessage = `Hi EMA-nate! I'm interested in buying the ${product.name} candle. Could you please share the availability and ordering details?`;
+  const buyUrl = `https://ig.me/m/${dmUsername}?text=${encodeURIComponent(buyMessage)}`;
+
+  const handleBuyClick = () => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(buyMessage).catch(() => {});
+    }
+  };
 
   return (
     <div
       style={{ backgroundColor: 'var(--modal-backdrop)' }}
-      className="modal-backdrop-in fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
+      className="modal-backdrop-in fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gallery-product-title"
@@ -205,67 +214,61 @@ export default function ProductGalleryModal({ product, onClose }) {
               {product.name}
             </h2>
 
-            {(product.scent || product.light) && (
-              <dl
+            {product.features?.length ? (
+              <div
                 style={{ borderColor: 'var(--border-subtle)' }}
-                className="mt-6 space-y-3 border-t pt-5 text-[0.9375rem]"
+                className="mt-6 border-t pt-5"
               >
-                {product.scent ? (
-                  <div className="flex items-baseline justify-between gap-4">
-                    <dt
-                      style={{ color: 'var(--text-secondary)' }}
-                      className="text-[0.75rem] tracking-[0.14em] uppercase"
+                <p
+                  style={{ color: 'var(--text-secondary)' }}
+                  className="text-[0.6875rem] tracking-[0.16em] uppercase"
+                >
+                  Features
+                </p>
+                <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed">
+                  {product.features.map((feature, index) => (
+                    <li
+                      key={`${product.id}-${feature}`}
+                      className="gallery-feature flex items-start gap-3"
+                      style={{ animationDelay: `${140 + index * 110}ms` }}
                     >
-                      Scent
-                    </dt>
-                    <dd>{product.scent}</dd>
-                  </div>
-                ) : null}
-
-                {product.light ? (
-                  <div className="flex items-baseline justify-between gap-4">
-                    <dt
-                      style={{ color: 'var(--text-secondary)' }}
-                      className="text-[0.75rem] tracking-[0.14em] uppercase"
-                    >
-                      Light
-                    </dt>
-                    <dd>{product.light}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            )}
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.5rem] h-[5px] w-[5px] shrink-0 rounded-full"
+                        style={{ backgroundColor: 'var(--text-secondary)' }}
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
 
           <div
             style={{ borderColor: 'var(--border-subtle)' }}
-            className="mt-8 flex flex-col gap-3 border-t pt-6"
+            className="mt-8 border-t pt-6"
           >
             <a
-              href={igUrl}
+              href={buyUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleBuyClick}
               style={{
                 backgroundColor: 'var(--btn-primary-bg)',
                 color: 'var(--btn-primary-text)',
               }}
-              className="inline-flex min-h-[48px] w-full items-center justify-center px-6 text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
+              className="inline-flex min-h-[52px] w-full items-center justify-center px-6 text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
+              aria-label={`Buy ${product.name} on Instagram`}
             >
-              Enquire on Instagram
+              Buy Now
             </a>
-
-            <a
-              href={igUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)',
-              }}
-              className="inline-flex min-h-[48px] w-full items-center justify-center border px-6 text-[0.8125rem] tracking-[0.14em] uppercase transition-[border-color,opacity,transform] duration-500 ease-emanate hover:opacity-85 active:scale-[0.99]"
+            <p
+              style={{ color: 'var(--text-secondary)' }}
+              className="mt-3 text-center text-[0.75rem] leading-relaxed"
             >
-              View on Instagram
-            </a>
+              Opens Instagram DM with your message ready.
+            </p>
           </div>
         </div>
       </div>

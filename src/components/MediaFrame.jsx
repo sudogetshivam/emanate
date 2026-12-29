@@ -14,6 +14,8 @@ export default function MediaFrame({
 }) {
   const [failed, setFailed] = useState(false);
   const fitClass = imgFit === 'contain' ? 'object-contain' : 'object-cover';
+  const badgeModifier =
+    badge.trim().toLowerCase() === 'coming soon' ? ' media-frame-badge--soon' : '';
 
   return (
     <div
@@ -55,7 +57,9 @@ export default function MediaFrame({
       {children}
 
       {badge ? (
-        <span className="media-frame-badge pointer-events-none absolute top-3 left-3 border border-white/50 bg-[#162032]/55 px-2.5 py-1 text-[0.6875rem] tracking-[0.14em] uppercase text-white backdrop-blur-[2px]">
+        <span
+          className={`media-frame-badge${badgeModifier} pointer-events-none absolute top-3 left-3 border border-white/50 bg-[#162032]/55 px-2.5 py-1 text-[0.6875rem] tracking-[0.14em] uppercase text-white backdrop-blur-[2px]`}
+        >
           {badge}
         </span>
       ) : null}

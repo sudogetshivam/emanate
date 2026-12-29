@@ -327,6 +327,40 @@ html.winter {
   transform: translateY(-2px) scale(0.99);
 }
 
+/* Coming Soon badge accent */
+.media-frame-badge--soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-color: rgba(246, 217, 160, 0.85);
+  background-color: rgba(22, 32, 50, 0.78);
+  color: #F8E7C4;
+  box-shadow: 0 0 0 1px rgba(246, 217, 160, 0.12), 0 8px 18px -12px rgba(0, 0, 0, 0.55);
+}
+
+.media-frame-badge--soon::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #F6D9A0;
+  box-shadow: 0 0 8px rgba(246, 217, 160, 0.9);
+  animation: coming-soon-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes coming-soon-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
 /* Edition artwork: floating cutout on a soft winter stage with hidden bottom cut */
 .edition-stage {
   isolation: isolate;
@@ -644,6 +678,25 @@ html.winter {
   }
 }
 
+/* Gallery feature rows: staggered fade-in from top to bottom */
+.gallery-feature {
+  opacity: 0;
+  animation: gallery-feature-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes gallery-feature-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Modal entrance */
 .modal-backdrop-in {
   animation: emanate-fade-in 0.3s ease-out;
@@ -715,6 +768,12 @@ html.winter {
 
   .edition-photo-sheen {
     display: none;
+  }
+
+  .gallery-feature {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
   }
 
   *,
