@@ -144,14 +144,48 @@ export default function About() {
             style={{ color: 'var(--text-secondary)' }}
             className="text-[0.75rem] tracking-[0.16em] uppercase"
           >
-            From {siteInfo.location}
+            {siteInfo.ourStory.eyebrow}
           </p>
-          <p
-            style={{ color: 'var(--text-secondary)' }}
-            className="mt-4 max-w-[56ch] text-[1rem] leading-relaxed"
+          <h2
+            id="our-story-heading"
+            className="mt-3 font-serif text-[2rem] leading-tight tracking-[0.02em] sm:text-[2.75rem]"
           >
-            {siteInfo.founderStoryPlaceholder}
+            {siteInfo.ourStory.title}
+          </h2>
+
+          <p
+            style={{ color: 'var(--text-primary)' }}
+            className="mt-6 max-w-[58ch] font-serif text-[1.35rem] leading-relaxed sm:text-[1.5rem]"
+          >
+            {siteInfo.ourStory.lead}
           </p>
+
+          <div
+            style={{ color: 'var(--text-secondary)' }}
+            className="mt-6 max-w-[62ch] space-y-5 text-[1rem] leading-relaxed"
+          >
+            {siteInfo.ourStory.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div
+            style={{ borderColor: 'var(--border-strong)' }}
+            className="theme-transition mt-8 max-w-[62ch] border-l pl-5 sm:pl-6"
+          >
+            <p
+              style={{ color: 'var(--text-primary)' }}
+              className="font-serif text-[1.3rem] leading-snug sm:text-[1.5rem]"
+            >
+              {siteInfo.ourStory.closingLead}
+            </p>
+            <p
+              style={{ color: 'var(--text-secondary)' }}
+              className="mt-2 text-[1rem] leading-relaxed"
+            >
+              {siteInfo.ourStory.closing}
+            </p>
+          </div>
         </Reveal>
 
         <section

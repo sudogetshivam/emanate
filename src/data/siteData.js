@@ -8,8 +8,19 @@ export const siteInfo = {
   emailPlaceholder: 'emanate.gangtok@gmail.com',
   aboutStatement:
     'Emanate means to radiate scent or light. Our candles do both.',
-  founderStoryPlaceholder:
-    "Ema's story from Gangtok will be shared here soon.",
+  ourStory: {
+    eyebrow: 'From Gangtok',
+    title: 'Our Story',
+    lead: 'EMA-nate began in Gangtok, in the middle of exam preparation.',
+    paragraphs: [
+      'Between long study hours, stress, and the pressure of everyday life, its founder, a student herself, realised something simple: everyone needs a pause. So she poured a candle for herself, to breathe, to relax. That candle became Blue Vanilla, our very first.',
+      'Every EMA-nate candle is still made the same way: hand-poured soy wax, in small batches. No factory. No mass production. Just careful hands, soft blue and white colours, and a warm vanilla fragrance made to calm your room, and your mind.',
+      'So when you bring home an EMA-nate candle, you are not just buying a candle. You are bringing home something made slowly, only for you.',
+    ],
+    closingLead: 'And when you light it, you are not just lighting a candle.',
+    closing:
+      'You are taking a small pause, from exams, from work, from the hustle, from every kind of pressure.',
+  },
   thankYouMessage: 'Thank you for choosing us.',
 };
 
