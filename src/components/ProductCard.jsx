@@ -1,10 +1,11 @@
 import EditionPhoto from './EditionPhoto';
-import { copyBuyMessage, getBuyUrl } from '../utils/buyLink';
+import { copyBuyMessage, getBuyLabel, getBuyUrl } from '../utils/buyLink';
 
 export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
   const coverImage = product.collectionImages?.[0] ?? product.images?.[0];
   const hasPrice = typeof product.price === 'number';
-  const priceLabel = hasPrice ? `₹${product.price.toLocaleString('en-IN')}` : null;
+  const priceLabel = hasPrice ? `₹${product.price.toLocaleString('en-IN')}` : 'Coming Soon';
+  const ctaLabel = getBuyLabel(product);
   const buyUrl = getBuyUrl(product);
 
   return (
@@ -28,11 +29,7 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
           loading={loading}
         />
 
-        <div
-          className={`flex flex-1 flex-col p-6 sm:p-7 ${
-            hasPrice ? 'pb-5 sm:pb-6' : ''
-          }`}
-        >
+        <div className="flex flex-1 flex-col p-6 pb-5 sm:p-7 sm:pb-6">
           <div>
             <h2 className="font-serif text-[1.75rem] leading-tight tracking-[0.02em] sm:text-[2rem]">
               {product.name}
@@ -69,57 +66,37 @@ export default function ProductCard({ product, onOpen, loading = 'lazy' }) {
               </dl>
             )}
           </div>
-
-          {!hasPrice ? (
-            <span
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-              className="mt-6 inline-flex min-h-[44px] items-center justify-between border-t pt-3 text-[0.75rem] tracking-[0.16em] uppercase opacity-85"
-            >
-              <span>View gallery</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-500 ease-emanate group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </span>
-          ) : null}
         </div>
       </button>
 
-      {hasPrice ? (
-        <div className="px-6 pb-6 sm:px-7 sm:pb-7">
-          <div
-            style={{ borderColor: 'var(--border-subtle)' }}
-            className="flex items-center justify-between gap-4 border-t pt-4"
+      <div className="px-6 pb-6 sm:px-7 sm:pb-7">
+        <div
+          style={{ borderColor: 'var(--border-subtle)' }}
+          className="flex items-center justify-between gap-4 border-t pt-4"
+        >
+          <span
+            className="font-serif text-[1.5rem] leading-none tracking-[0.02em]"
+            aria-label={hasPrice ? `Price ${priceLabel}` : undefined}
           >
-            <span
-              className="font-serif text-[1.5rem] leading-none tracking-[0.02em]"
-              aria-label={`Price ${priceLabel}`}
-            >
-              {priceLabel}
-            </span>
+            {priceLabel}
+          </span>
 
-            <a
-              href={buyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => copyBuyMessage(product)}
-              style={{
-                backgroundColor: 'var(--btn-primary-bg)',
-                color: 'var(--btn-primary-text)',
-              }}
-              className="inline-flex min-h-[44px] items-center justify-center px-5 text-[0.75rem] tracking-[0.14em] uppercase transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
-              aria-label={`Buy ${product.name} on Instagram for ${priceLabel}`}
-            >
-              Buy Now
-            </a>
-          </div>
+          <a
+            href={buyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => copyBuyMessage(product)}
+            style={{
+              backgroundColor: 'var(--btn-primary-bg)',
+              color: 'var(--btn-primary-text)',
+            }}
+            className="inline-flex min-h-[44px] items-center justify-center px-5 text-[0.75rem] tracking-[0.14em] uppercase transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
+            aria-label={`${ctaLabel} ${product.name} on Instagram`}
+          >
+            {ctaLabel}
+          </a>
         </div>
-      ) : null}
+      </div>
     </article>
   );
 }

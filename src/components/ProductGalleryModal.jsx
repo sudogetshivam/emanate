@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import EditionPhoto from './EditionPhoto';
-import { copyBuyMessage, getBuyUrl } from '../utils/buyLink';
+import { copyBuyMessage, getBuyLabel, getBuyUrl } from '../utils/buyLink';
 
 export default function ProductGalleryModal({ product, onClose }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,6 +65,7 @@ export default function ProductGalleryModal({ product, onClose }) {
   };
 
   const buyUrl = getBuyUrl(product);
+  const ctaLabel = getBuyLabel(product);
 
   const handleBuyClick = () => {
     copyBuyMessage(product);
@@ -260,9 +261,9 @@ export default function ProductGalleryModal({ product, onClose }) {
                 color: 'var(--btn-primary-text)',
               }}
               className="inline-flex min-h-[52px] w-full items-center justify-center px-6 text-[0.8125rem] tracking-[0.14em] uppercase transition-[opacity,transform] duration-500 ease-emanate hover:opacity-90 active:scale-[0.99]"
-              aria-label={`Buy ${product.name} on Instagram`}
+              aria-label={`${ctaLabel} ${product.name} on Instagram`}
             >
-              Buy Now
+              {ctaLabel}
             </a>
             <p
               style={{ color: 'var(--text-secondary)' }}

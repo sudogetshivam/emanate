@@ -1,5 +1,9 @@
 import { siteInfo } from '../data/siteData';
 
+export function getBuyLabel(product) {
+  return typeof product.price === 'number' ? 'Buy Now' : 'Pre-book';
+}
+
 export function getBuyMessage(product) {
   return `Hi EMA-nate! I'm interested in buying the ${product.name} candle. Could you please share the availability and ordering details?`;
 }
