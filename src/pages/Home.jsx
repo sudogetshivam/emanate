@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import UnboxingSection from '../components/UnboxingSection';
 import ProductCard from '../components/ProductCard';
 import ProductGalleryModal from '../components/ProductGalleryModal';
-import InstagramGrid from '../components/InstagramGrid';
+// import InstagramGrid from '../components/InstagramGrid';
 import Reveal from '../components/Reveal';
 import ThankYouCard from '../components/ThankYouCard';
 import { useWinterMode } from '../context/WinterContext';
@@ -168,8 +168,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Sample Instagram grid */}
-      <InstagramGrid />
+      {/* 4. Sample Instagram grid (temporarily hidden) */}
+      {/* <InstagramGrid /> */}
 
       {/* 5. Thank-you card (turns over once) */}
       <ThankYouCard />
